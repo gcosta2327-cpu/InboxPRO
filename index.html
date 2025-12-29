@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InboxZen | AI Email Cleaner</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#6366f1', // Indigo
+                            600: '#4f46e5',
+                            glow: 'rgba(99, 102, 241, 0.5)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #020617; /* Slate 950 */
+            color: #f8fafc;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-button {
+            box-shadow: 0 0 20px -5px var(--tw-color-brand-glow);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 30px -5px var(--tw-color-brand-glow);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+    <nav class="border-b border-slate-800 bg-slate-950/50 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="sparkles" class="text-brand-500 w-6 h-6"></i>
+                    <span class="font-display font-bold text-xl tracking-tight">InboxZen</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:flex text-sm text-slate-400 gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 animate-pulse"></span>
+                        Status: Conectado
+                    </div>
+                    <button onclick="openModal()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-slate-700">
+                        Minha Conta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <div class="mb-8">
+            <h1 class="font-display text-3xl md:text-4xl font-bold text-white mb-2">Painel de Controle</h1>
+            <p class="text-slate-400">Bem-vindo de volta, Gabriel. Sua caixa de entrada está <span class="text-emerald-400">85% otimizada</span>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-3 bg-brand-500/10 rounded-xl">
+                        <i data-lucide="mail" class="text-brand-500 w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-medium bg-emerald-500/10 text-emerald-500 px-2 py-1 rounded-full">+12% hoje</span>
+                </div>
+                <h3 class="text-slate-400 text-sm font-medium">E-mails Totais</h3>
+                <p class="text-3xl font-display font-bold text-white mt-1">14,203</p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-3 bg-rose-500/10 rounded-xl">
+                        <i data-lucide="trash-2" class="text-rose-500 w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-medium bg-rose-500/10 text-rose-500 px-2 py-1 rounded-full">Crítico</span>
+                </div>
+                <h3 class="text-slate-400 text-sm font-medium">Lixo Digital Detectado</h3>
+                <p class="text-3xl font-display font-bold text-white mt-1">4.2 GB</p>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="p-3 bg-amber-500/10 rounded-xl">
+                        <i data-lucide="clock" class="text-amber-500 w-6 h-6"></i>
+                    </div>
+                </div>
+                <h3 class="text-slate-400 text-sm font-medium">Tempo Economizado (IA)</h3>
+                <p class="text-3xl font-display font-bold text-white mt-1">12h 30m</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-1 space-y-6">
+                <div class="glass-panel p-8 rounded-2xl border border-brand-500/20 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-br from-brand-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    
+                    <h2 class="font-display text-xl font-bold mb-4 relative z-10">Limpeza Inteligente</h2>
+                    <p class="text-slate-400 text-sm mb-6 relative z-10">Nossa IA identificou 2.400 e-mails de marketing não lidos. Limpe tudo com um clique.</p>
+                    
+                    <button onclick="openModal()" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-4 px-6 rounded-xl glow-button flex items-center justify-center gap-2 relative z-10 group">
+                        <i data-lucide="sparkles" class="w-5 h-5 group-hover:animate-spin"></i>
+                        Iniciar Limpeza IA
+                    </button>
+                    <p class="text-xs text-center text-slate-500 mt-4">Powered by Google Gemini API</p>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl">
+                    <h3 class="font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="shield-check" class="text-emerald-500 w-5 h-5"></i>
+                        Segurança
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Criptografia</span>
+                            <span class="text-white">AES-256</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Auditoria</span>
+                            <span class="text-white">Tier 2 OK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 glass-panel rounded-2xl overflow-hidden">
+                <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+                    <h2 class="font-display text-lg font-bold">Remetentes Frequentes (Sugestão de Unsubscribe)</h2>
+                    <button class="text-sm text-brand-500 hover:text-brand-400">Ver todos</button>
+                </div>
+                
+                <div class="divide-y divide-slate-800">
+                    <div class="p-4 flex items-center justify-between hover:bg-slate-800/30 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-sm">N</div>
+                            <div>
+                                <p class="text-white font-medium">Netflix</p>
+                                <p class="text-xs text-slate-500">45 e-mails/mês • Taxa de abertura: 2%</p>
+                            </div>
+                        </div>
+                        <button onclick="openModal()" class="text-xs border border-slate-600 text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:border-red-500 hover:text-red-500 transition-all">
+                            Unsubscribe
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex items-center justify-between hover:bg-slate-800/30 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">L</div>
+                            <div>
+                                <p class="text-white font-medium">LinkedIn Job Alerts</p>
+                                <p class="text-xs text-slate-500">120 e-mails/mês • Taxa de abertura: 0%</p>
+                            </div>
+                        </div>
+                        <button onclick="openModal()" class="text-xs border border-slate-600 text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:border-red-500 hover:text-red-500 transition-all">
+                            Unsubscribe
+                        </button>
+                    </div>
+
+                     <div class="p-4 flex items-center justify-between hover:bg-slate-800/30 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-orange-600 text-white flex items-center justify-center font-bold text-sm">A</div>
+                            <div>
+                                <p class="text-white font-medium">Amazon Deals</p>
+                                <p class="text-xs text-slate-500">28 e-mails/mês • Taxa de abertura: 5%</p>
+                            </div>
+                        </div>
+                        <button onclick="openModal()" class="text-xs border border-slate-600 text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:border-red-500 hover:text-red-500 transition-all">
+                            Unsubscribe
+                        </button>
+                    </div>
+
+                    <div class="p-4 flex items-center justify-between hover:bg-slate-800/30 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-slate-700 text-white flex items-center justify-center font-bold text-sm">?</div>
+                            <div>
+                                <p class="text-white font-medium">Unknown Newsletters (Agrupados)</p>
+                                <p class="text-xs text-slate-500">312 e-mails/mês • Taxa de abertura: 0%</p>
+                            </div>
+                        </div>
+                        <button onclick="openModal()" class="text-xs border border-slate-600 text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-800 hover:border-red-500 hover:text-red-500 transition-all">
+                            Unsubscribe All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="waitlistModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+        
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md px-4">
+            <div class="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-8 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-500/20 rounded-full blur-3xl"></div>
+                
+                <div class="text-center relative z-10">
+                    <div class="mx-auto w-12 h-12 bg-brand-500/10 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="lock" class="text-brand-500 w-6 h-6"></i>
+                    </div>
+                    
+                    <h2 class="text-2xl font-display font-bold text-white mb-2">Acesso Beta Fechado</h2>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        Devido à alta demanda e aos limites da API do Google, estamos liberando acesso em pequenos grupos para garantir velocidade e segurança.
+                    </p>
+                    
+                    <form onsubmit="handleSignup(event)" class="space-y-4">
+                        <div>
+                            <input type="email" id="email" required placeholder="seu@email.com" 
+                                class="w-full bg-slate-950 border border-slate-700 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition-all placeholder:text-slate-600">
+                        </div>
+                        <button type="submit" class="w-full bg-white text-slate-950 font-bold py-3 rounded-xl hover:bg-slate-200 transition-colors">
+                            Entrar na Fila de Espera
+                        </button>
+                    </form>
+                    
+                    <p class="text-xs text-slate-600 mt-4">
+                        <i data-lucide="users" class="w-3 h-3 inline mr-1"></i>
+                        1,402 pessoas na fila hoje.
+                    </p>
+                </div>
+                
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Modal Logic
+        function openModal() {
+            const modal = document.getElementById('waitlistModal');
+            modal.classList.remove('hidden');
+            // Animate entry
+            const content = modal.querySelector('div.absolute.top-1\\/2');
+            content.classList.add('animate-in', 'fade-in', 'zoom-in-95', 'duration-200');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('waitlistModal');
+            modal.classList.add('hidden');
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            // Simulation of loading
+            btn.innerText = "Processando...";
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerText = "Cadastrado com Sucesso!";
+                btn.classList.replace('bg-white', 'bg-emerald-500');
+                btn.classList.replace('text-slate-950', 'text-white');
+                
+                // Aqui você pode adicionar um código para enviar o email para uma planilha Google Sheets ou API
+                // Por enquanto apenas feedback visual
+                
+                setTimeout(() => {
+                    closeModal();
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                    btn.classList.replace('bg-emerald-500', 'bg-white');
+                    btn.classList.replace('text-white', 'text-slate-950');
+                    document.getElementById('email').value = '';
+                }, 2000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
